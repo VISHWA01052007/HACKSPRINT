@@ -1,99 +1,103 @@
-# HACKSPRINT – Autonomous Mobile Robot (AMR)
+# HACKSPRINT - Smart Mobile Robot for Autonomous Navigation and Object Handling
 
-An autonomous mobile robot designed for intelligent indoor navigation, real-time mapping, localization, and obstacle avoidance using ROS 2 and integrated hardware.
+## Problem Statement
 
-## Project Overview
+In industrial environments such as warehouses, manufacturing units, and factories, transporting materials between different locations often requires manual effort or predefined automated systems. These methods can increase human workload, consume time, and lack flexibility when obstacles or changes occur in the environment. There is a need for an intelligent mobile robotic system that can autonomously navigate indoor environments, identify obstacles, and support efficient material transportation.
 
-This project focuses on developing a hardware-integrated Autonomous Mobile Robot (AMR) capable of navigating indoor environments with minimal human intervention.
+## Description
 
-The robot combines LiDAR, IMU, wheel encoders, and a differential-drive mechanism to perceive its surroundings, estimate its position, build maps, and navigate toward specified destinations.
+HACKSPRINT is a hardware-integrated Autonomous Mobile Robot (AMR) developed for intelligent indoor navigation and material handling applications. The robot uses a differential-drive mechanism controlled through an Arduino Mega, while a Raspberry Pi 4 handles high-level processing using ROS 2.
 
-The system uses a distributed architecture with Raspberry Pi and Arduino Mega for high-level robotics processing and low-level hardware control.
+An RPLIDAR sensor provides environmental scan data for mapping and obstacle detection. IMU and wheel encoder feedback support robot motion estimation and localization. ROS 2 SLAM Toolbox is used to generate 2D maps of the environment, while Nav2 enables autonomous navigation and path planning. The system is designed to provide a flexible platform for autonomous material transportation in industrial and warehouse environments.
 
-## Hardware Components
+## Key Features
 
-| Component | Purpose |
-|---|---|
-| Raspberry Pi 4 | Main processing unit |
-| Arduino Mega | Motor and hardware interfacing |
-| RPLIDAR A2 M8 | 2D environmental scanning |
-| IMU | Orientation and motion measurements |
-| Wheel Encoders | Wheel movement feedback |
-| Motor Driver | Motor speed and direction control |
-| DC Geared Motors | Differential-drive locomotion |
-| Battery System | Power supply |
+- Differential-drive mobile robot with integrated motor control.
+- LiDAR-based environmental scanning and obstacle detection.
+- Real-time 2D mapping using ROS 2 SLAM Toolbox.
+- Robot localization using sensor and odometry feedback.
+- Autonomous path planning and navigation using ROS 2 Nav2.
+- IMU and wheel encoder integration for motion estimation.
+- Raspberry Pi and Arduino-based distributed hardware architecture.
+- Designed for indoor industrial and warehouse material transportation applications.
 
-## Software & Technologies
+## Technologies Used
 
 - **Operating System:** Ubuntu 22.04
 - **Robotics Middleware:** ROS 2 Humble
 - **Programming Languages:** Python, C++
-- **Navigation:** ROS 2 Nav2
 - **Mapping:** SLAM Toolbox
-- **Robot Description:** URDF
+- **Navigation:** ROS 2 Nav2
+- **Robot Modeling:** URDF
 - **Visualization:** RViz2
-- **Communication:** Serial Communication
-- **Version Control:** Git & GitHub
+- **Hardware Communication:** Serial Communication
+- **Robot Platform:** Differential Drive
 
-## Key Features
+## Tools Used
 
-- Differential-drive mobile robot architecture.
-- LiDAR-based environmental perception.
-- Real-time 2D mapping using SLAM.
-- Robot localization and odometry.
-- IMU and wheel encoder feedback.
-- Autonomous navigation using ROS 2 Nav2.
-- Obstacle detection and avoidance.
-- Hardware-software integration.
+- Visual Studio Code
+- Git and GitHub
+- RViz2
+- ROS 2 Command Line Tools
+- Arduino IDE
+- SolidWorks (Mechanical Design)
+- Linux Terminal
 
-## System Architecture
+## Team Members
 
-The robot follows a distributed control architecture:
+| Name | User ID | Year | Role |
+|---|---|---|---|
+| VISHWA G S | 7376241MZ158 | III | Team Leader |
+| DHARRENYA S A | 7376241MZ110 | III | Team Member |
+| BARANEDHARAN K | 7376241MZ106 | III | Team Member |
+| SETHUPATHI A S | 7376241MZ146 | III | Team Member |
+| R K SIDHARTH | 7376241MZ136 | III | Team Member |
 
-1. **Raspberry Pi:** Runs ROS 2 nodes and handles high-level robotics operations.
-2. **Arduino Mega:** Interfaces with motor drivers and hardware components.
-3. **LiDAR:** Provides environmental scan data.
-4. **IMU and Encoders:** Provide motion and orientation feedback.
-5. **ROS 2 Navigation Stack:** Handles mapping, localization, path planning, and navigation.
+## How to Run
 
-## ROS 2 Packages
+### Prerequisites
 
-The project is organized around ROS 2 packages for:
+- Ubuntu 22.04
+- ROS 2 Humble
+- ROS 2 development tools
+- Required hardware drivers and dependencies
 
-- Robot description and URDF.
-- Hardware and motor control interfaces.
-- LiDAR sensor integration.
-- IMU and odometry processing.
-- SLAM and mapping configurations.
-- Nav2 navigation configurations.
-- Robot visualization and launch files.
+### 1. Clone the Repository
 
-## Project Goals
+```bash
+git clone https://github.com/VISHWA01052007/HACKSPRINT.git
+```
 
-- Develop a reliable indoor autonomous mobile robot.
-- Achieve accurate mapping and localization.
-- Implement autonomous navigation in indoor environments.
-- Improve obstacle avoidance and navigation reliability.
-- Build a scalable platform for industrial material handling applications.
+### 2. Navigate to the Project Directory
 
-## Future Improvements
+```bash
+cd HACKSPRINT
+```
 
-- Multi-robot coordination and fleet management.
-- AI-based task scheduling and optimization.
-- Advanced object detection and recognition.
-- Intelligent material handling.
-- Edge AI integration.
+### 3. Install Dependencies
 
-## Project Status
+```bash
+sudo apt update
+sudo apt install ros-humble-desktop
+sudo apt install python3-colcon-common-extensions
+```
 
-**Development in Progress**
+Install additional package dependencies according to the ROS 2 packages used in the project.
 
-This project is continuously evolving through hardware integration, software development, testing, and performance improvements.
+### 4. Build the ROS 2 Workspace
 
-## Contributors
+```bash
+colcon build
+```
 
-Developed as a robotics engineering project focused on Autonomous Mobile Robots and intelligent navigation.
+### 5. Source the Workspace
 
----
+```bash
+source install/setup.bash
+```
 
-**Technologies:** ROS 2 | Ubuntu | Python | C++ | Raspberry Pi | Arduino | LiDAR | SLAM | Nav2
+### 6. Launch the Robot
+
+Launch commands for hardware initialization, SLAM, and autonomous navigation will be added based on the final project configuration.
+
+**Note:** The project is under active development. Setup and execution instructions will be updated as hardware integration and software development progress.
